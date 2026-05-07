@@ -2,11 +2,6 @@
 
 A web platform for students to report lost or found items and connect with their owners.
 
-## Demo Credentials
-| Role    | Email            | Password    |
-|---------|------------------|-------------|
-| Admin   | admin@gmail.com   | Admin@123   |
-
 ---
 
 ## Run Locally
