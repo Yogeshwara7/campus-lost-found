@@ -655,6 +655,16 @@ initSupabase().then(() => {
     }
     updateNav();
     loadStats();
+    
+    // Show tour on first visit
+    if (!localStorage.getItem('tourCompleted')) {
+      setTimeout(() => {
+        const shouldShowTour = confirm('Welcome to Campus Lost & Found! Would you like a quick tour?');
+        if (shouldShowTour) {
+          startTour();
+        }
+      }, 1000);
+    }
   });
 
   sb.auth.onAuthStateChange((event, session) => {
@@ -662,3 +672,76 @@ initSupabase().then(() => {
     updateNav();
   });
 });
+
+// ─── Product Tour ─────────────────────────────────────────────────────────────
+function startTour() {
+  const driver = window.driver.js.driver;
+  
+  const driverObj = driver({
+    showProgress: true,
+    showButtons: ['next', 'previous', 'close'],
+    steps: [
+      {
+        element: '.logo',
+        popover: {
+          title: 'Welcome! 👋',
+          description: 'This is Campus Lost & Found - a platform to report and find lost items on campus.',
+          side: "bottom",
+          align: 'start'
+        }
+      },
+      {
+        element: '#page-home .hero',
+        popover: {
+          title: 'Home Page',
+          description: 'See statistics about lost, found, and reunited items. Start your journey here!',
+          side: "bottom"
+        }
+      },
+      {
+        element: 'a[onclick="showPage(\'browse\')"]',
+        popover: {
+          title: 'Browse Items',
+          description: 'View all lost and found items. Use filters to search by type, category, or keywords.',
+          side: "bottom"
+        }
+      },
+      {
+        element: '#postLink',
+        popover: {
+          title: 'Post an Item',
+          description: 'Lost something? Found something? Post it here with details and images.',
+          side: "bottom"
+        }
+      },
+      {
+        element: '#registerLink',
+        popover: {
+          title: 'Create Account',
+          description: 'Register to post items, claim lost items, and track your submissions.',
+          side: "bottom"
+        }
+      },
+      {
+        element: '#loginLink',
+        popover: {
+          title: 'Login',
+          description: 'Already have an account? Login here to access all features.',
+          side: "bottom"
+        }
+      },
+      {
+        popover: {
+          title: 'You\'re All Set! 🎉',
+          description: 'Click the ? button in the navbar anytime to replay this tour. Happy finding!',
+        }
+      }
+    ],
+    onDestroyStarted: () => {
+      localStorage.setItem('tourCompleted', 'true');
+      driverObj.destroy();
+    }
+  });
+
+  driverObj.drive();
+}
