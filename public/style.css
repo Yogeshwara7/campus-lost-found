@@ -202,6 +202,42 @@ body {
 }
 .form-card p { margin-top: 12px; font-size: 0.9rem; color: #555; }
 .form-card a { color: #1a73e8; }
+.form-card .google-btn {
+  background: white;
+  color: #3c4043;
+  border: 1px solid #dadce0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+.form-card .google-btn:hover {
+  background: #f8f9fa;
+  border-color: #d2d3d4;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+.form-card .divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: #999;
+  font-size: 0.85rem;
+}
+.form-card .divider::before,
+.form-card .divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+.form-card .divider span {
+  padding: 0 12px;
+  font-weight: 500;
+}
 .msg { color: #e53935; font-size: 0.9rem; margin-top: 8px; }
 .msg.success { color: #2e7d32; }
 
@@ -237,6 +273,25 @@ body {
 .filters button:hover { 
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(30, 60, 114, 0.4);
+}
+.filters .refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  color: #2a5298;
+  border: 2px solid #2a5298;
+  box-shadow: 0 2px 8px rgba(42, 82, 152, 0.2);
+}
+.filters .refresh-btn:hover {
+  background: #2a5298;
+  color: white;
+}
+.filters .refresh-btn svg {
+  transition: transform 0.3s ease;
+}
+.filters .refresh-btn:hover svg {
+  transform: rotate(180deg);
 }
 
 /* Items Grid */
@@ -414,6 +469,80 @@ body {
   font-size: 0.82rem;
 }
 .admin-table button:hover { background: #b71c1c; }
+
+.admin-table button:hover { background: #b71c1c; }
+.admin-table tr.deleting {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.admin-table tr.deleted {
+  background: #d4edda !important;
+  animation: fadeOut 1s ease-out;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Loading Spinner */
+button.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+button .spinner {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  padding: 20px;
+}
+.pagination button {
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(30, 60, 114, 0.3);
+}
+.pagination button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 60, 114, 0.4);
+}
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+.pagination span {
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 8px;
+}
 
 @media (max-width: 600px) {
   .navbar { flex-direction: column; gap: 10px; }

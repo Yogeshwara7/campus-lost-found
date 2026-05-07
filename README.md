@@ -5,8 +5,7 @@ A web platform for students to report lost or found items and connect with their
 ## Demo Credentials
 | Role    | Email            | Password    |
 |---------|------------------|-------------|
-| Admin   | admin@demo.com   | Admin@123   |
-| Student | student@demo.com | Student@123 |
+| Admin   | admin@gmail.com   | Admin@123   |
 
 ---
 
@@ -29,18 +28,20 @@ npm install
 - Go to **SQL Editor** → paste and run `setup.sql`
 - Go to **Storage** → New bucket → name: `item-images` → enable Public → Create
 - Go to **Settings → API** → copy your Project URL, anon key, and service role key
+- **Important:** Disable email confirmation - see `SUPABASE_CONFIG.md` for instructions
+- **(Optional)** Set up Google OAuth - see `SUPABASE_CONFIG.md` for detailed instructions
 
 ### 4. Add your Supabase keys
-Open `public/app.js` and update:
-```js
-const SUPABASE_URL = 'your_project_url';
-const SUPABASE_KEY = 'your_anon_key';
+Copy `.env.example` to `.env` and update with your Supabase credentials:
+```bash
+copy .env.example .env
 ```
 
-Create a `.env` file in the root:
+Then edit `.env` with your actual keys:
 ```
 PORT=3002
 SUPABASE_URL=your_project_url
+SUPABASE_ANON_KEY=your_anon_key
 SUPABASE_SERVICE_KEY=your_service_role_key
 ```
 
@@ -52,22 +53,3 @@ Open [http://localhost:3002](http://localhost:3002)
 
 ---
 
-## Deploy on Render
-1. Push this folder as a GitHub repo
-2. Go to [render.com](https://render.com) → New Web Service
-3. Connect your repo
-4. Set build command: `npm install`
-5. Set start command: `node server.js`
-6. Add environment variables in Render dashboard:
-   - `SUPABASE_URL` → your Supabase project URL
-   - `SUPABASE_SERVICE_KEY` → your Supabase service role key
-
----
-
-## Features
-- Student registration with name, contact, department
-- Post lost or found items with image upload
-- Browse and search items by keyword or category
-- Submit claim requests on items
-- Item owner can approve or reject claims
-- Admin panel — manage users, items, and claims

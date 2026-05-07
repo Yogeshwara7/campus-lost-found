@@ -18,14 +18,35 @@ const adminSb = createClient(
   { auth: { autoRefreshToken: false, persistSession: false } }
 );
 
+// ─── Public config endpoint ───────────────────────────────────
+app.get('/api/config', (req, res) => {
+  res.json({
+    supabaseUrl: process.env.SUPABASE_URL,
+    supabaseKey: process.env.SUPABASE_ANON_KEY
+  });
+});
+
 // ─── Verify admin token ───────────────────────────────────────
 async function requireAdmin(req, res, next) {
   const token = req.headers.authorization?.split(' ')[1];
   if (!token) return res.status(401).json({ error: 'No token' });
   const { data: { user }, error } = await adminSb.auth.getUser(token);
   if (error || !user) return res.status(401).json({ error: 'Invalid token' });
-  if (user.user_metadata?.role !== 'admin')
+  
+  // Check if user email is in admin list
+  const adminEmails = [
+    'admin@gmail.com',
+    'yogeshwara567@gmail.com',
+    // Add more admin emails here
+  ];
+  
+  const isAdmin = adminEmails.includes(user.email.toLowerCase()) || 
+                  user.user_metadata?.role === 'admin';
+  
+  if (!isAdmin) {
     return res.status(403).json({ error: 'Admin access only' });
+  }
+  
   req.adminUser = user;
   next();
 }
